@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* Class-based dark variant (driven by next-themes `class` on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Era2 color values per theme ─── */
+/* Dark is the default (also applied before next-themes hydrates). */
+:root,
+.dark {
+  --era-bg: #0e0b0a;
+  --era-bg-1: #141110;
+  --era-bg-2: #1a1614;
+  --era-bg-3: #221c19;
+  --era-line: #2a221e;
+  --era-fg: #f6efe9;
+  --era-fg-dim: #c8beb6;
+  --era-fg-mute: #8a7f78;
+  --era-fg-low: #5a504a;
+  --era-accent: #e85420;
+  --era-accent-2: #ff7a3d;
+  --era-accent-soft: #3a1a0a;
+  --era-accent-hi: #ffb27a;
+  --era-danger-soft: #2a0a0a;
+  --era-success: #3fb950;
+  --era-success-soft: #0f2a16;
+  --secondary: #1a1514;
+  /* Elevated popover/menu/toast shadow (theme-aware) */
+  --era-shadow-pop: 0 16px 40px -4px rgba(0, 0, 0, 0.55),
+    0 0 30px -6px rgba(232, 84, 33, 0.18);
+
+  --core-bg: #0e0c0c;
+  --core-fg: #f7eee8;
+  --card: #141110;
+  --primary: #e95220;
+  --muted-fg: #8c7f78;
+  --accent-bg: #39180a;
+  --accent-fg: #ff743d;
+  --destructive: #ff5f57;
+  --form-border: #2d2420;
+  --form-input: #2d2420;
+}
+
+.light {
+  --era-bg: #faf7f5;
+  --era-bg-1: #ffffff;
+  --era-bg-2: #f3ede9;
+  --era-bg-3: #e9e1db;
+  --era-line: #e4dad3;
+  --era-fg: #1b1512;
+  --era-fg-dim: #4a413b;
+  --era-fg-mute: #786e66;
+  --era-fg-low: #a89c92;
+  --era-accent: #e85420;
+  --era-accent-2: #c7431a;
+  --era-accent-soft: #fce7db;
+  --era-accent-hi: #b8410f;
+  --era-danger-soft: #fce5e4;
+  --era-success: #1a7f37;
+  --era-success-soft: #dcfce7;
+  --secondary: #efe8e3;
+  /* Softer shadow over light surfaces */
+  --era-shadow-pop: 0 16px 40px -4px rgba(20, 12, 8, 0.16),
+    0 0 24px -8px rgba(232, 84, 33, 0.14);
+
+  --core-bg: #faf7f5;
+  --core-fg: #1b1512;
+  --card: #ffffff;
+  --primary: #e95220;
+  --muted-fg: #786e66;
+  --accent-bg: #fce7db;
+  --accent-fg: #c7431a;
+  --destructive: #dc2b26;
+  --form-border: #e4dad3;
+  --form-input: #ffffff;
+}
+
+/* ─── Era2 Design Tokens ─── */
+@theme inline {
+  /* ── Breakpoints ── */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1440px;
+
+  /* ── Colors (reference theme vars so utilities switch by theme) ── */
+  --color-era-bg: var(--era-bg);
+  --color-era-bg-1: var(--era-bg-1);
+  --color-era-bg-2: var(--era-bg-2);
+  --color-era-bg-3: var(--era-bg-3);
+  --color-era-line: var(--era-line);
+  --color-era-fg: var(--era-fg);
+  --color-era-fg-dim: var(--era-fg-dim);
+  --color-era-fg-mute: var(--era-fg-mute);
+  --color-era-fg-low: var(--era-fg-low);
+  --color-era-accent: var(--era-accent);
+  --color-era-accent-2: var(--era-accent-2);
+  --color-era-accent-soft: var(--era-accent-soft);
+  --color-era-accent-hi: var(--era-accent-hi);
+  --color-era-danger-soft: var(--era-danger-soft);
+  --color-era-success: var(--era-success);
+  --color-era-success-soft: var(--era-success-soft);
+  --color-secondary: var(--secondary);
+
+  /* ── Shadows ── */
+  --shadow-era-pop: var(--era-shadow-pop);
+
+  /* ── Semantic color aliases ── */
+  --color-core-bg: var(--core-bg);
+  --color-core-fg: var(--core-fg);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-muted-fg: var(--muted-fg);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-fg: var(--accent-fg);
+  --color-destructive: var(--destructive);
+  --color-form-border: var(--form-border);
+  --color-form-input: var(--form-input);
+
+  /* ── Fonts ── */
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* ── Font sizes (from Figma typography scale) ── */
+  --font-size-display-1: 72px;
+  --font-size-display-2: 48px;
+  --font-size-h3: 24px;
+  --font-size-h4: 20px;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+
+  /* ── Line heights ── */
+  --line-height-display-1: 98%;
+  --line-height-display-2: 102%;
+  --line-height-h3: 120%;
+  --line-height-h4: 130%;
+  --line-height-base: 150%;
+  --line-height-sm: 145%;
+  --line-height-label: 120%;
+  --line-height-mono: 140%;
+
+  /* ── Letter spacing ── */
+  --letter-spacing-display-1: -0.035em;
+  --letter-spacing-display-2: -0.03em;
+  --letter-spacing-h3: -0.015em;
+  --letter-spacing-h4: -0.01em;
+
+  /* ── Spacing tokens (from Figma layout) ── */
+  --spacing-section-padding: 64px;
+  --spacing-section-gap: 48px;
+  --spacing-header-h: 24px;
+  --spacing-task-v: 14px;
+  --spacing-task-h: 16px;
+  --spacing-task-gap: 16px;
+  --spacing-input-t: 14px;
+  --spacing-input-h: 16px;
+  --spacing-input-b: 12px;
+  --spacing-input-gap: 10px;
+  --spacing-chat-gap: 20px;
+
+  /* ── Border radius tokens ── */
+  --radius-task: 16px;
+  --radius-thumb: 12px;
+  --radius-sw: 14px;
+  --radius-status: 18px;
+}
+
+body {
+  background-color: var(--color-era-bg);
+  color: var(--color-era-fg);
+  font-family: var(--font-sans);
+}
+
+/* Account dropdown entry animation (origin: top-right, under the avatar) */
+@keyframes era-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.era-menu-in {
+  animation: era-menu-in 130ms ease-out;
+  transform-origin: top right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .era-menu-in {
+    animation: none;
+  }
+}
+
+/* Hide the scrollbar on horizontally scrollable rows (edge fades hint scroll). */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,37 @@
+{
+    "permissions": {
+        "allow": [
+            "Read",
+            "Edit",
+            "Write",
+            "Bash",
+            "Glob",
+            "Grep",
+            "WebFetch",
+            "WebSearch",
+            "mcpidegetDiagnostics",
+            "mcpplugin_playwright_playwright*",
+            "mcpobsidian-mcp*",
+            "mcpcodegraph*",
+            "mcpcode-review-graph*",
+            "mcpgitnexus*",
+            "mcpplugin_figma_figma*",
+            "mcpclaude_ai_Google_Drive*",
+            "mcpclaude_ai_Google_Calendar*",
+            "mcpclaude_ai_Gmail*",
+            "mcphexstrike-ai*"
+        ],
+        "deny": [
+            "Bash(git restore *)",
+            "Bash(git checkout -- *)",
+            "Bash(git reset --hard*)",
+            "Bash(git clean -f*)",
+            "Bash(git push --force*)",
+            "Bash(git push -f*)",
+            "Bash(git branch -D*)",
+            "Bash(git rebase*)",
+            "Bash(rm -rf /)",
+            "Bash(rm -rf ~)"
+        ]
+    }
+}
